@@ -270,6 +270,24 @@ small {
 	border-width: var(--border-width);
 }
 
+/* Context menus (right-click / "more options") and editor suggestion
+   popups (slash commands, [[link]] autocomplete). The theme redefines
+   --background-primary / --background-secondary as gradients, which are
+   not valid background-color values, so these popups fell back to fully
+   transparent. Give them an explicit solid background. */
+body {
+	--menu-color: var(--modal-color);
+	--menu-background: var(--menu-color);
+}
+
+.menu,
+.suggestion-container {
+	background-color: var(--menu-color);
+	backdrop-filter: blur(5px);
+	mix-blend-mode: normal;
+	border: var(--border-width) solid var(--line-color);
+}
+
 .graph-controls {
 	background-color: var(--modal-color);
 	backdrop-filter: blur(5px);
